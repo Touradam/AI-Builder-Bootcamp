@@ -2008,10 +2008,14 @@ h2.section-title {
   color: var(--gold);
 }
 
-.roadmap-header h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
-  line-height: 1.05;
+.roadmap-header h1.roadmap-tagline {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 2.2vw, 1.35rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.6;
 }
 
 .roadmap-tagline {
