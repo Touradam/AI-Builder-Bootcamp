@@ -59,6 +59,12 @@ function renderCohortStart() {
     });
   }
 
+  if (cohortSchedule.sessionCountLabel) {
+    document.querySelectorAll('[data-session-count]').forEach((el) => {
+      el.textContent = cohortSchedule.sessionCountLabel;
+    });
+  }
+
   const cohortEyebrow = cohortSchedule.cohortEyebrow
     || (cohortSchedule.cohortName ? `AI Education Program · ${cohortSchedule.cohortName}` : '');
 
@@ -217,18 +223,19 @@ function renderTimezoneConverter(zone) {
   const results = document.getElementById('timezone-results');
   if (!results || typeof cohortSchedule === 'undefined') return;
 
-  const { firstSessionDay, saturdayTime } = cohortSchedule;
+  const { saturdayTime, dateRangeLabel, firstSessionDay } = cohortSchedule;
   const { start, end } = getSessionWindow();
   const sessionTime = formatTimeRangeInZone(start, end, zone);
   const label = timezoneOptions.find((o) => o.value === zone)?.label || zone;
   const pacificTime = saturdayTime || cohortSchedule.firstSessionTime;
+  const opens = dateRangeLabel || firstSessionDay;
 
   results.innerHTML = `
     <div class="timezone-result-row">
       <span class="timezone-result-label">Saturday &amp; Sunday</span>
       <span class="timezone-result-value">${sessionTime}</span>
     </div>
-    <p class="timezone-result-note">Every week at <strong>${pacificTime}</strong> Pacific · First session ${firstSessionDay} · Shown for <strong>${label}</strong></p>
+    <p class="timezone-result-note">Live sessions run <strong>${pacificTime}</strong> Pacific. The cohort opens at <strong>${opens}</strong>. Times shown for <strong>${label}</strong>.</p>
   `;
 }
 
@@ -258,7 +265,7 @@ function initTimezoneConverter() {
 }
 
 function renderBetaLearnTopics() {
-  const container = document.getElementById('beta-learn-topics');
+  const container = document.getElementById('program-highlights') || document.getElementById('beta-learn-topics');
   if (!container || typeof betaLearnTopics === 'undefined') return;
 
   const icons = [

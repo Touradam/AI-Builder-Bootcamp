@@ -1,11 +1,11 @@
-# AI Mastery Program — Friends Beta Website
+# AI Mastery Program
 
-A static 2-page website for the free friends-only beta cohort of the AI Mastery Program. Built with HTML, CSS, and vanilla JavaScript — no build step.
+A static website for the full AI Mastery Program. The January 2027 cohort is about six weeks and eleven live sessions. Tuition is not posted yet. Built with HTML, CSS, and vanilla JavaScript. No build step.
 
 ## Pages
 
-- **index.html** — Home: warm beta messaging, what you'll learn, hands-on callout, gated signup flow (Notion form)
-- **success.html** — Get Ready: requirements, expectations, and 1-month outcomes
+- **index.html** — Home: program promise, six-week path, schedule, timezone converter, seat request
+- **success.html** — Get Ready: requirements, expectations, instructor, and outcomes
 
 ## Project Structure
 
@@ -17,9 +17,9 @@ A static 2-page website for the free friends-only beta cohort of the AI Mastery 
 ├── js/
 │   ├── data.js          # Site constants, cohort schedule, roadmap phases
 │   ├── layout.js        # Header and footer
-│   ├── interactions.js  # Roadmap flip cards, animations, countdown
-│   ├── beta-gate.js     # Signup gate validation and modal
-│   └── main.js          # Mobile nav, dynamic sections
+│   ├── interactions.js  # Roadmap flip cards, animations
+│   ├── beta-gate.js     # Seat request and signup form
+│   └── main.js          # Navigation and dynamic sections
 ├── assets/
 │   ├── logo.svg
 │   └── course-roadmap.svg
@@ -48,13 +48,13 @@ In `js/data.js`, set:
 const NOTION_FORM_URL = 'https://your-notion-form-url';
 ```
 
-### Gate allowed values
+### Seat request
 
-Gate input constraints live in `js/data.js` (`betaGateDigits1`, `betaGateDigits2`, `betaGatePairs`). Validation logic is in `js/beta-gate.js`.
+The request button reads `cohortEnrollment` in `js/data.js`. It opens the Notion form. Tuition is not shown. Add a price only in that file when you are ready to publish one.
 
 ### Cohort schedule
 
-Edit `cohortSchedule` in `js/data.js`. Home page elements with `data-cohort-start` update automatically.
+Edit `cohortSchedule` and `roadmapPhases` in `js/data.js`. The home page and Get Ready page update from those values. `showCountdown` stays false until a first-session day is locked.
 
 ### Styling
 

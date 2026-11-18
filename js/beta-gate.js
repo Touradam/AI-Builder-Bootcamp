@@ -63,8 +63,9 @@ function spawnConfetti() {
 }
 
 function getEnrollmentTotal(hasReferral) {
-  if (typeof cohortPricing === 'undefined') return hasReferral ? 1000 : 1200;
-  return hasReferral ? cohortPricing.withReferralTotal : cohortPricing.withoutReferralTotal;
+  if (typeof cohortPricing === 'undefined') return 0;
+  const total = hasReferral ? cohortPricing.withReferralTotal : cohortPricing.withoutReferralTotal;
+  return typeof total === 'number' ? total : 0;
 }
 
 function formatEnrollmentCurrency(amount) {
@@ -199,7 +200,9 @@ function initBetaGate() {
   }
 
   const offer = typeof cohortEnrollment !== 'undefined' ? cohortEnrollment : null;
-  const isFreeCohort = !offer || offer.freeForFriends;
+  const isFreeCohort = Boolean(offer && offer.freeForFriends);
+  const requiresCode = Boolean(offer && offer.requiresCode);
+  const showPlans = Boolean(offer && offer.showPaymentPlans);
 
   if (offer) {
     const joinEyebrow = document.querySelector('#join-modal .beta-modal-eyebrow');
@@ -222,25 +225,42 @@ function initBetaGate() {
     const plans = document.getElementById('payment-plans-mount');
     const policy = document.querySelector('#enroll-modal .pricing-policy-callout');
 
-    if (isFreeCohort) {
-      if (titleEl && offer) titleEl.textContent = offer.enrollTitle;
-      if (summaryEl && offer) summaryEl.textContent = offer.enrollSummary;
-      if (totalEl) totalEl.hidden = true;
-      if (plans) plans.hidden = true;
-      if (policy) policy.textContent = 'Your class link will be sent after your seat is confirmed.';
-      if (enrollCompleteBtn && offer && offer.enrollButton) {
-        enrollCompleteBtn.textContent = offer.enrollButton;
-      }
+    if (titleEl && offer && offer.enrollTitle) titleEl.textContent = offer.enrollTitle;
+    if (summaryEl && offer && offer.enrollSummary) summaryEl.textContent = offer.enrollSummary;
+    if (enrollCompleteBtn && offer && offer.enrollButton) {
+      enrollCompleteBtn.textContent = offer.enrollButton;
+    }
+    if (policy && offer && offer.confirmNote) policy.textContent = offer.confirmNote;
+
+    if (totalEl) totalEl.hidden = true;
+    if (plans) {
+      plans.hidden = !showPlans;
+      plans.innerHTML = '';
+    }
+
+    if (showPlans && typeof renderPaymentPlans === 'function') {
+      selectedPlanId = null;
+      renderPaymentPlans(isFreeCohort, (planId) => {
+        selectedPlanId = planId;
+        setEnrollCompleteEnabled(true);
+      });
+      setEnrollCompleteEnabled(false);
+    } else {
       setEnrollCompleteEnabled(true);
     }
 
     openModal('enroll-modal');
   }
 
-  joinBtn.addEventListener('click', openJoinModal);
+  function openSeatRequest() {
+    if (requiresCode) openJoinModal();
+    else showEnrollModal();
+  }
+
+  joinBtn.addEventListener('click', openSeatRequest);
 
   if (window.location.hash === '#join') {
-    openJoinModal();
+    openSeatRequest();
   }
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -277,7 +297,7 @@ function initBetaGate() {
 
   if (enrollCompleteBtn) {
     enrollCompleteBtn.addEventListener('click', () => {
-      if (!isFreeCohort && !selectedPlanId) return;
+      if (showPlans && !selectedPlanId) return;
       closeModal('enroll-modal');
       openNotionForm();
     });

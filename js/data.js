@@ -23,103 +23,63 @@ const NOTION_FORM_URL =
   'https://touradam.notion.site/3ae2b0c9b1298068a814eb7107ec24c9?pvs=105';
 
 const cohortSchedule = {
-  cohortName: 'November Friends Cohort',
-  cohortEyebrow: 'AI Education Program · November Friends Cohort',
-  firstSessionDate: '2026-11-14',
-  firstSessionDateTime: '2026-11-14T08:00:00-08:00',
-  firstSessionDay: 'Saturday, November 14, 2026',
-  firstSessionTime: '8:00–9:30 AM Pacific Time',
-  firstSessionLabel: 'Session 1 · Become an AI Builder',
-  dateRangeLabel: 'November 14–22, 2026',
+  cohortName: 'January 2027 Cohort',
+  cohortEyebrow: 'AI Mastery Program · January 2027',
+  // Reference Saturday at 8:00 AM Pacific for local-time conversion.
+  // The public start stays "the beginning of January 2027" until a day is locked.
+  firstSessionDate: '2027-01-02',
+  firstSessionDateTime: '2027-01-02T08:00:00-08:00',
+  showCountdown: false,
+  firstSessionDay: 'the beginning of January 2027',
+  firstSessionTime: '8:00–10:00 AM Pacific Time',
+  firstSessionLabel: 'Session 1 · AI and Cursor',
+  dateRangeLabel: 'the beginning of January 2027',
   timezone: 'America/Los_Angeles',
   timezoneLabel: 'Pacific Time',
-  durationLabel: '2 Weeks',
-  durationWeeks: 2,
-  seats: 10,
-  offerLine: 'Free for friends · 10 seats',
-  paidProgramNote: 'The full paid program begins at the beginning of January 2027.',
-  saturdayTime: '8:00–9:30 AM',
-  sundayTime: '8:00–9:30 AM',
+  durationLabel: 'About six weeks',
+  sessionCountLabel: '11 Sessions',
+  saturdayTime: '8:00–10:00 AM',
+  sundayTime: '8:00–10:00 AM',
   sessionStartHour: 8,
-  sessionEndHour: 9.5,
-  sessionDurationHours: 1.5,
-  weeklyScheduleSummary: 'Saturday & Sunday, 8:00–9:30 AM Pacific Time',
+  sessionEndHour: 10,
+  sessionDurationHours: 2,
+  weeklyScheduleSummary: 'Saturday and Sunday, 8:00–10:00 AM Pacific Time',
+  offerLine: 'About six weeks · 11 live sessions',
+  paidProgramNote: 'Tuition will be shared before the cohort opens.',
 };
 
 const cohortEnrollment = {
-  freeForFriends: true,
-  seats: 10,
-  cta: 'Reserve a Seat',
-  joinEyebrow: 'Friends cohort',
-  joinTitle: 'Claim one of 10 free seats.',
-  joinBody:
-    'Enter the code you received. This two-week cohort is free for friends, and seats are limited to 10.',
-  continueLabel: 'Claim My Seat',
-  enrollTitle: 'Reserve your free seat',
+  freeForFriends: false,
+  requiresCode: false,
+  showPaymentPlans: false,
+  cta: 'Request a Seat',
+  enrollTitle: 'Request a seat',
   enrollSummary:
-    'Your code is in. Complete the form to claim your seat. We will send the class link after your seat is confirmed.',
-  enrollButton: 'Complete Signup',
+    'This is the full program, opening at the beginning of January 2027. Tuition is not posted yet. Complete the form and we will write when seats open.',
+  enrollButton: 'Continue to the Form',
+  confirmNote:
+    'Nothing is due today. We will follow up after your request, and tuition will be shared before you are asked to pay.',
 };
 
 const cohortPricing = {
-  pricePerSession: 0,
-  sessionsPerWeek: 2,
-  totalSessions: 4,
-  referralFreeSessions: 4,
-  currency: 'USD',
-  withReferralTotal: 0,
-  withoutReferralTotal: 0,
-  headline: 'Free',
-  referralSubline: '10 seats',
+  headline: 'Jan 2027',
+  referralSubline: 'Full program',
 };
 
-const paymentPlans = [
-  {
-    id: 'per-session',
-    label: 'Per session',
-    amount: '$100/session',
-    note: 'Pay before each session',
-  },
-  {
-    id: 'per-week',
-    label: 'Per week',
-    amount: '$200/week',
-    note: 'Covers 2 live sessions',
-  },
-  {
-    id: 'half',
-    label: 'Half & half',
-    amount: '$500 + $500',
-    note: 'Two equal payments',
-  },
-  {
-    id: 'full',
-    label: 'Pay in full',
-    amount: 'Varies',
-    note: 'One upfront payment for the full program',
-  },
-];
+const paymentPlans = [];
 
 const betaLearnTopics = [
   {
-    title: 'The builder mindset',
-    description:
-      'Tell a chatbot user from an AI builder, and stay in control of what the tool changes.',
+    title: 'Creators and founders',
+    description: 'You have an idea and want it on the internet, without waiting on a developer.',
   },
   {
-    title: 'Cursor and prompts',
-    description:
-      'Describe the work in plain language, review what Cursor writes, and approve each change.',
+    title: 'Professionals',
+    description: 'You already use AI chat. This is how you direct the tools and ship the work.',
   },
   {
-    title: 'Git and GitHub',
-    description:
-      'Save the project, commit, and push so the work has a home you can update.',
-  },
-  {
-    title: 'A live website',
-    description:
-      'Publish on GitHub Pages, check it on a phone, and connect an optional custom domain.',
+    title: 'Complete beginners',
+    description: 'No programming background. You type, review what the AI changes, and approve it.',
   },
 ];
 
@@ -179,31 +139,90 @@ const roadmapPhases = [
   {
     id: 1,
     tag: 'Week 1',
-    title: 'Learn to Build',
-    lead: 'Mindset, Cursor, and first apps',
-    when: 'November 14–15 · Saturday and Sunday',
-    sessions: ['S1: Become an AI builder', 'S2: Three apps on GitHub'],
-    outcome: 'Outcome: code on GitHub',
+    title: 'Start Building',
+    lead: 'Cursor, and a first site',
+    when: 'Saturday and Sunday · 8:00–10:00 AM Pacific',
+    sessions: ['S1: AI and Cursor', 'S2: Build a portfolio'],
+    outcome: 'Outcome: a site in the browser',
     icon: '01',
-    summary: 'End the first weekend with Cursor installed, three small apps built, and the code on GitHub.',
+    summary: 'Leave week one with Cursor installed and a portfolio you built yourself.',
     sessionDetails: [
-      { label: 'S1', day: 'Saturday', type: 'Nov 14', title: 'Become an AI Builder', description: 'Meet the cohort, install Cursor, and learn the difference between asking a chatbot and building with AI.', image: 'assets/cohort/session-1-mindset.jpg', imageAlt: 'Illustration of Atlai climbing golden steps from a chat bubble toward a builder desk' },
-      { label: 'S2', day: 'Sunday', type: 'Nov 15', title: 'Prompting and First Builds', description: 'Ask AI to draft a stronger prompt, build a calculator, a timer, and a counter, then publish the code on GitHub.', image: 'assets/cohort/session-2-publish.jpg', imageAlt: 'Illustration of Atlai publishing a glowing webpage from her laptop toward a globe' },
+      { label: 'S1', day: 'Saturday', type: 'Live', title: 'AI and Cursor', description: 'See what AI can and cannot do, install Cursor, and open a first page in the browser.' },
+      { label: 'S2', day: 'Sunday', type: 'Live', title: 'Build Your Portfolio', description: 'Learn HTML, CSS, and JavaScript while you build a portfolio in Cursor.' },
     ],
   },
   {
     id: 2,
     tag: 'Week 2',
-    title: 'Put It Online',
-    lead: 'Live site, phone check, optional domain',
-    when: 'November 21–22 · Saturday and Sunday',
-    sessions: ['S3: Website goes live', 'S4: Optional domain'],
-    outcome: 'Outcome: website online',
+    title: 'Go Live',
+    lead: 'GitHub, then a card you can share',
+    when: 'Saturday and Sunday · 8:00–10:00 AM Pacific',
+    sessions: ['S3: Git and GitHub Pages', 'S4: Digital business card'],
+    outcome: 'Outcome: a live link',
     icon: '02',
-    summary: 'End the second weekend with a personal website live on GitHub Pages, checked on a phone, and an optional domain if you want one.',
+    summary: 'Leave week two with the work saved on GitHub and a page other people can open.',
     sessionDetails: [
-      { label: 'S3', day: 'Saturday', type: 'Nov 21', title: 'Your Website Goes Live', description: 'Build a personal website, portfolio, or digital business card, publish it on GitHub Pages, and run one update yourself.', image: 'assets/cohort/session-3-website.jpg', imageAlt: 'Illustration of Atlai arranging glowing golden website cards into her personal site' },
-      { label: 'S4', day: 'Sunday', type: 'Nov 22', title: 'Your Own Domain', description: 'Polish the site for phones and follow one update from Cursor to the live address. A custom domain is optional.', image: 'assets/cohort/session-4-domain.jpg', imageAlt: 'Illustration of Atlai connecting a golden globe to the website she maintains' },
+      { label: 'S3', day: 'Saturday', type: 'Live', title: 'Git, GitHub, and Pages', description: 'Save the project with Git, push it to GitHub, and publish a live link on GitHub Pages.' },
+      { label: 'S4', day: 'Sunday', type: 'Live', title: 'Digital Business Card', description: 'Run the full loop again: prompt, build a digital business card, and ship it live.' },
+    ],
+  },
+  {
+    id: 3,
+    tag: 'Week 3',
+    title: 'Useful Tools',
+    lead: 'A browser extension and an app you use',
+    when: 'Saturday and Sunday · 8:00–10:00 AM Pacific',
+    sessions: ['S5: Chrome extension', 'S6: AI notes app'],
+    outcome: 'Outcome: tools you open yourself',
+    icon: '03',
+    summary: 'Leave week three with a Chrome extension and a notes app you can actually use.',
+    sessionDetails: [
+      { label: 'S5', day: 'Saturday', type: 'Live', title: 'Chrome Extension and OpenAI', description: 'Build a local Chrome extension that chats, summarizes a page, and drafts a reply.' },
+      { label: 'S6', day: 'Sunday', type: 'Live', title: 'An AI Notes App', description: 'Build a notes tool that can summarize, improve writing, and keep your notes on your computer.' },
+    ],
+  },
+  {
+    id: 4,
+    tag: 'Week 4',
+    title: 'Agents',
+    lead: 'Python, then a team of agents',
+    when: 'Saturday and Sunday · 8:00–10:00 AM Pacific',
+    sessions: ['S7: Python', 'S8: Agent teams'],
+    outcome: 'Outcome: agents you direct',
+    icon: '04',
+    summary: 'Leave week four able to run a Python pipeline and steer a team of AI agents.',
+    sessionDetails: [
+      { label: 'S7', day: 'Saturday', type: 'Live', title: 'Python', description: 'Learn why Python is the language used to build with AI, then run a pipeline from search to a PDF report.' },
+      { label: 'S8', day: 'Sunday', type: 'Live', title: 'AI Agent Teams', description: 'Build a CrewAI team you steer from a web page: roles, models, and prompts you control.' },
+    ],
+  },
+  {
+    id: 5,
+    tag: 'Week 5',
+    title: 'Capstone',
+    lead: 'Your idea, as a real app',
+    when: 'Saturday and Sunday · 8:00–10:00 AM Pacific',
+    sessions: ['S9: Kickoff and spec', 'S10: Next.js app'],
+    outcome: 'Outcome: an app that is yours',
+    icon: '05',
+    summary: 'Leave week five with your own capstone running as a Next.js app.',
+    sessionDetails: [
+      { label: 'S9', day: 'Saturday', type: 'Live', title: 'Capstone Kickoff', description: 'Choose a track, write a one-page spec, and set up the repo for a product you own.' },
+      { label: 'S10', day: 'Sunday', type: 'Live', title: 'The Full-Stack Leap', description: 'Turn the capstone into a Next.js app with a database and sign-in.' },
+    ],
+  },
+  {
+    id: 6,
+    tag: 'Week 6',
+    title: 'Deploy',
+    lead: 'Your app gets an address',
+    when: 'Saturday · 8:00–10:00 AM Pacific',
+    sessions: ['S11: Hostinger and your domain'],
+    outcome: 'Outcome: a public product',
+    icon: '06',
+    summary: 'Close the program with the capstone deployed and a domain people can visit.',
+    sessionDetails: [
+      { label: 'S11', day: 'Saturday', type: 'Live', title: 'Deploy Day', description: 'Deploy the Next.js capstone on Hostinger, connect a domain, and turn on SSL.' },
     ],
   },
 ];

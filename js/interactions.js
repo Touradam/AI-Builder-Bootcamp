@@ -274,7 +274,7 @@ function renderMobileRoadmapCards(phases) {
         <div class="roadmap-card-face roadmap-card-front">
           ${renderFlipCardFront(phase)}
         </div>
-        <div class="roadmap-card-face roadmap-card-back">
+        <div class="roadmap-card-face roadmap-card-back" aria-hidden="true" inert>
           ${renderFlipCardBack(phase)}
         </div>
       </div>
@@ -308,11 +308,24 @@ function renderDesktopFlipOverlays(phases, hotspots) {
     .join('');
 }
 
+function setCardBackHidden(el, hidden) {
+  const back = el.querySelector('.roadmap-card-back');
+  if (!back) return;
+  if (hidden) {
+    back.setAttribute('aria-hidden', 'true');
+    back.setAttribute('inert', '');
+  } else {
+    back.removeAttribute('aria-hidden');
+    back.removeAttribute('inert');
+  }
+}
+
 function flipPhaseCard(phaseId, shouldFlip) {
   document.querySelectorAll('.roadmap-card--flip, .roadmap-flip-overlay').forEach((el) => {
     const isMatch = Number(el.dataset.phase) === phaseId;
     if (isMatch) {
       el.classList.toggle('is-flipped', shouldFlip);
+      setCardBackHidden(el, !shouldFlip);
       if (el.classList.contains('roadmap-card--flip')) {
         el.setAttribute('aria-expanded', String(shouldFlip));
       }
@@ -325,6 +338,7 @@ function flipPhaseCard(phaseId, shouldFlip) {
       }
     } else if (shouldFlip) {
       el.classList.remove('is-flipped');
+      setCardBackHidden(el, true);
       if (el.classList.contains('roadmap-card--flip')) {
         el.setAttribute('aria-expanded', 'false');
       }
@@ -341,6 +355,7 @@ function clearActivePhase() {
   });
   document.querySelectorAll('.roadmap-card--flip, .roadmap-flip-overlay').forEach((el) => {
     el.classList.remove('is-flipped');
+    setCardBackHidden(el, true);
     if (el.classList.contains('roadmap-card--flip')) {
       el.setAttribute('aria-expanded', 'false');
     }
@@ -479,7 +494,12 @@ function initCountdown() {
   const timer = document.getElementById('countdown-timer');
   if (!wrap || !timer || typeof cohortSchedule === 'undefined') return;
 
-  const target = new Date(cohortSchedule.firstSessionDateTime || `${cohortSchedule.firstSessionDate}T08:00:00-07:00`);
+  if (cohortSchedule.showCountdown === false) {
+    wrap.remove();
+    return;
+  }
+
+  const target = new Date(cohortSchedule.firstSessionDateTime || `${cohortSchedule.firstSessionDate}T08:00:00-08:00`);
   if (Number.isNaN(target.getTime()) || target.getTime() <= Date.now()) {
     wrap.remove();
     return;
