@@ -1,6 +1,6 @@
 # AI Mastery Program
 
-A static website for the full AI Mastery Program. The January 2027 cohort is about six weeks and eleven live sessions. Tuition is not posted yet. Built with HTML, CSS, and vanilla JavaScript. No build step.
+A static website for the full AI Mastery Program. The January 2027 cohort is about six weeks and twelve live sessions, ending with a project showcase. Tuition is not posted yet. Built with HTML, CSS, and vanilla JavaScript. No build step.
 
 ## Pages
 
