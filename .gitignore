@@ -13,6 +13,7 @@ Archive/
 
 # Internal docs & drafts (not served by the site)
 overview.md
+welcome-email-*.md
 notion-form-copy.txt
 notion-builders-hub-prompt.txt
 notion-builders-hub-setup.txt
