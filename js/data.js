@@ -20,7 +20,7 @@ const instructorProfile = {
 };
 
 const NOTION_FORM_URL =
-  'https://app.notion.com/p/8c92b0c9b12983b0b8a581b9179e953f?pvs=106';
+  'https://app.notion.com/p/8c92b0c9b12983b0b8a581b9179e953f?pvs=105';
 
 const cohortSchedule = {
   cohortName: 'January 2027 Cohort',
