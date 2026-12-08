@@ -235,7 +235,7 @@ function renderTimezoneConverter(zone) {
       <span class="timezone-result-label">Saturday &amp; Sunday</span>
       <span class="timezone-result-value">${sessionTime}</span>
     </div>
-    <p class="timezone-result-note">Live sessions run <strong>${pacificTime}</strong> Pacific. The cohort opens at <strong>${opens}</strong>. Times shown for <strong>${label}</strong>.</p>
+    <p class="timezone-result-note">Live sessions run <strong>${pacificTime}</strong> Pacific. The cohort opens on <strong>${opens}</strong>. Times shown for <strong>${label}</strong>.</p>
   `;
 }
 
