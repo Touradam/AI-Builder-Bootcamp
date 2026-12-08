@@ -26,14 +26,14 @@ const cohortSchedule = {
   cohortName: 'January 2027 Cohort',
   cohortEyebrow: 'AI Mastery Program · January 2027',
   // Reference Saturday at 8:00 AM Pacific for local-time conversion.
-  // The public start stays "the beginning of January 2027" until a day is locked.
-  firstSessionDate: '2027-01-02',
-  firstSessionDateTime: '2027-01-02T08:00:00-08:00',
+  // Start day locked: Saturday, January 9, 2027.
+  firstSessionDate: '2027-01-09',
+  firstSessionDateTime: '2027-01-09T08:00:00-08:00',
   showCountdown: false,
-  firstSessionDay: 'the beginning of January 2027',
+  firstSessionDay: 'Saturday, January 9, 2027',
   firstSessionTime: '8:00–10:00 AM Pacific Time',
   firstSessionLabel: 'Session 1 · AI and Cursor',
-  dateRangeLabel: 'the beginning of January 2027',
+  dateRangeLabel: 'January 9, 2027',
   timezone: 'America/Los_Angeles',
   timezoneLabel: 'Pacific Time',
   durationLabel: 'About six weeks',
@@ -55,14 +55,14 @@ const cohortEnrollment = {
   cta: 'Request a Seat',
   enrollTitle: 'Request a seat',
   enrollSummary:
-    'This is the full program, opening at the beginning of January 2027. Tuition is not posted yet. Complete the form and we will write when seats open.',
+    'This is the full program, opening on January 9, 2027. Tuition is not posted yet. Complete the form and we will write when seats open.',
   enrollButton: 'Continue to the Form',
   confirmNote:
     'Nothing is due today. We will follow up after your request, and tuition will be shared before you are asked to pay.',
 };
 
 const cohortPricing = {
-  headline: 'Jan 2027',
+  headline: 'Jan 9, 2027',
   referralSubline: 'Full program',
 };
 
